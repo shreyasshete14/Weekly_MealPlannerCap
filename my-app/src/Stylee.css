@@ -1,0 +1,256 @@
+/* Dashboard.css */
+:root {
+    --primary-color: #4a90e2; /* Blue color */
+    --secondary-color: #50e3c2; /* Soft teal */
+    --accent-color: #f5a623; /* Light orange */
+    --background-color: #f5f7fa; /* Light background */
+    --text-dark: #333333; /* Dark text for readability */
+    --text-light: #7f8c8d; /* Light text for accents */
+    --white: #ffffff; /* White background for cards */
+  }
+  
+  .dashboard {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-color);
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    width: 220px; 
+    background: #2c3e50; /* Dark blue-gray for sidebar */
+    color: var(--white);
+    padding: 2rem 1rem;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.1);
+  }
+  
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .sidebar button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.9);
+    font-size: 1rem;
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .sidebar button:hover {
+    background: rgba(255,255,255,0.1);
+  }
+  
+  .sidebar button.active {
+    background: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  .sidebar .icon {
+    font-size: 1.2rem;
+  }
+  
+  .sidebar .text {
+    font-size: 0.9rem;
+  }
+  
+  /* Main Content */
+  .content {
+    flex: 1;
+    padding: 2rem;
+  }
+  
+  .main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .header {
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+  
+  .logout-btn {
+    background: var(--accent-color);
+    color: var(--white);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  
+  .logout-btn:hover {
+    background: #e67e22;
+  }
+  
+  /* Meal Grid */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  /* Day Name Styling */
+  .day-name-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  /* Each Day Name styled attractively */
+  .day-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    letter-spacing: 4px;
+    transform: rotate(90deg); /* Stack letters vertically */
+    width: 40px; /* Wider background for better visibility */
+    height: auto;
+    line-height: 1.2;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  /* Unique Colors for Each Day */
+  .day-name:nth-child(1) { background: linear-gradient(45deg, #ff9a9e, #fad0c4); } /* Monday */
+  .day-name:nth-child(2) { background: linear-gradient(45deg, #a18cd1, #fbc2eb); } /* Tuesday */
+  .day-name:nth-child(3) { background: linear-gradient(45deg, #ffecd2, #fcb69f); } /* Wednesday */
+  .day-name:nth-child(4) { background: linear-gradient(45deg, #ff9a9e, #fecfef); } /* Thursday */
+  .day-name:nth-child(5) { background: linear-gradient(45deg, #84fab0, #8fd3f4); } /* Friday */
+  .day-name:nth-child(6) { background: linear-gradient(45deg, #ff9966, #ff5e62); } /* Saturday */
+  .day-name:nth-child(7) { background: linear-gradient(45deg, #4facfe, #00f2fe); } /* Sunday */
+  
+  /* Hover Effect */
+  .day-name:hover {
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  
+  /* Meal Cards */
+  .meal-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: space-between;
+    height: 300px; 
+  }
+  
+  .meal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  
+  .meal-image-container {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .meal-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .meal-info h3 {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin: 0;
+  }
+  
+  .calories {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+  }
+  
+  .btn-swap, .btn-replace {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-swap {
+    background: var(--secondary-color);
+    color: var(--white);
+  }
+  
+  .btn-swap:hover {
+    background: #00a383;
+  }
+  
+  .btn-replace {
+    background: var(--accent-color);
+    color: var(--white);
+  }
+  
+  .btn-replace:hover {
+    background: #f39c12;
+  }
+  
+  /* Meal Grid Symmetry */
+  .meal-grid > .meal-card:nth-child(4n-3),
+  .meal-grid > .meal-card:nth-child(4n-2),
+  .meal-grid > .meal-card:nth-child(4n-1),
+  .meal-grid > .meal-card:nth-child(4n) {
+    grid-row: span 1;
+  }
+  
+  @media (max-width: 768px) {
+    .meal-grid {
+      grid-template-columns: repeat(2, 1fr); 
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .meal-grid {
+      grid-template-columns: 1fr; 
+    }
+  
+    .header {
+      font-size: 1.8rem;
+    }
+  }   
